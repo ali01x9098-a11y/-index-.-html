@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise! ✨</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Courier New', Courier, monospace; /* Notebook look ke liye */
+      /* Grid line notebook pattern background */
+      background-color: #faf6ee;
+      background-image: 
+        linear-gradient(rgba(214, 182, 182, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 182, 182, 0.3) 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Aesthetic Blobs (Corners par pink shapes) */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: #e28f97;
+      border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
+      opacity: 0.5;
+      z-index: -1;
+    }
+    body::before { top: -100px; left: -100px; }
+    body::after { bottom: -100px; right: -100px; }
+
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: pageTurn 0.5s ease-out;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #9e4751;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    /* Cat Image Styling */
+    .cat-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 20px;
+      border-radius: 15px;
+    }
+
+    /* Aesthetic Buttons */
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      background: #b55461;
+      color: white;
+      border: 2px solid #9e4751;
+      padding: 12px 35px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 0px #7a333d;
+      transition: all 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0px #7a333d;
+    }
+
+    /* Polaroid Layout (Final Page) */
+    .polaroid-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 10px 10px 25px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transform: rotate(-3deg);
+      width: 130px;
+    }
+
+    .polaroid:nth-child(2) { transform: rotate(4deg); }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); }
+
+    .polaroid img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+    }
+
+    /* Letter styling */
+    .letter {
+      background: #fffdf5;
+      border: 1px dashed #b55461;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1 ================= -->
+  <div class="container" id="page1">
+    <img class="cat-img" src="https://media.tenor.com/w9N_8_N-M38AAAAi/cute-cat.gif" alt="Cute Cat">
+    <h1>HEY!!</h1>
+    <p>I made something for you.<br>Do you want to see?</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page3')">Yes</button>
+      <button class="btn" onclick="navigateTo('page2')">No</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2 (Angry Cat) ================= -->
+  <div class="container hidden" id="page2">
+    <img class="cat-img" src="https://media.tenor.com/0v5C8vU4W9AAAAAi/cat-angry.gif" alt="Angry Cat">
+    <h1>HOW DARE YOU! 😡</h1>
+    <p>Galti se 'No' dab gaya na? Chalo wapas jao!</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page1')">Go back</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 3 (Happy Cat) ================= -->
+  <div class="container hidden" id="page3">
+    <img class="cat-img" src="https://media.tenor.com/On7byH3rH7AAAAAi/loading-cat.gif" alt="Happy Cat">
+    <h1>That's a good gurl/boyyy 💋</h1>
+    <p>Aapne sahi option chuna. Ab aage badhiye!</p>
+    <div class="btn-container">
+      <button class="btn" onclick="navigateTo('page4')">Click Here ✨</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 4 (Final Wishes & Polaroids) ================= -->
+  <div class="container hidden" id="page4">
+    <img class="cat-img" src="https://media.tenor.com/Y_IorC6unm8AAAAi/birthday-cake-bday.gif" alt="Bday Cat">
+    <h1>HAPPY BIRTHDAY BBG! ❤️</h1>
+    <p>You are my favorite notification. Stay cute, stay happy!</p>
+
+    <!-- Polaroid Images (Yahan aap apni images ke links daal sakte hain) -->
+    <div class="polaroid-gallery">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=300" alt="Pic 1">
+      </div>
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300" alt="Pic 2">
+      </div>
+    </div>
+
+    <!-- Cute Birthday Message Letter -->
+    <div class="letter">
+      <strong>Dear Riya,</strong><br><br>
+      Aapki smile duniya mein sabse best hai. I hope aapko yeh chota sa surprise pasand aaya ho. May all your dreams come true! 🎂✨
+    </div>
+  </div>
+
+  <script>
+    // Pages ke beech mein aane-jaane ka function
+    function navigateTo(pageId) {
+      // Pehle saare containers ko chupao
+      document.querySelectorAll('.container').forEach(container => {
+        container.classList.add('hidden');
+      });
+      // Sirf us page ko dikhao jiska ID pass kiya gaya hai
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
